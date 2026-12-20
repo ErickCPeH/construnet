@@ -1,8 +1,10 @@
 import '../models/app_models.dart';
+import 'project_service.dart';
 // import 'api_config.dart';
 
 class DocumentService {
-  // Almacenamiento temporal en memoria para pruebas sin backend
+  final ProjectService _projectService = ProjectService();
+
   static final List<ReportDocument> _mockSentHistory = [
     ReportDocument(
       id: 'ENV-001',
@@ -60,13 +62,7 @@ class DocumentService {
   ];
 
   Future<List<String>> getProjects() async {
-    // TODO: GET ${ApiConfig.documentsServiceUrl}/projects
-    return const [
-      'Torre Reforma Norte',
-      'Parque Industrial Vallejo',
-      'Residencial Alameda',
-      'Puente Vehicular Sur',
-    ];
+    return _projectService.getProjectNames();
   }
 
   Future<List<ReportDocument>> getSentHistory() async {
@@ -90,10 +86,7 @@ class DocumentService {
     String? localFilePath,
   }) async {
     await Future.delayed(const Duration(milliseconds: 600));
-
-    // TODO: Implementar MultipartRequest hacia:
-    // POST ${ApiConfig.documentsServiceUrl}/reports/upload
-    // Adjuntando localFilePath junto con los metadatos del reporte.
+    // TODO: POST ${ApiConfig.documentsServiceUrl}/reports/upload
 
     final newDoc = ReportDocument(
       id: 'ENV-00${_mockSentHistory.length + 1}',
