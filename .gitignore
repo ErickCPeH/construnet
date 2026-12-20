@@ -1,0 +1,23 @@
+# Archivos de compilación y caché de Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Archivos locales de Android y Gradle
+android/local.properties
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# Archivos locales de iOS y macOS
+ios/Pods/
+ios/Flutter/Generated.xcconfig
+ios/Runner/GeneratedPluginRegistrant.*
+.DS_Store
+
