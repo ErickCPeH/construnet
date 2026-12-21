@@ -25,9 +25,14 @@ jobs:
 
       - name: Preparar Android y compilar APK
         run: |
-          flutter create --platforms=android .
+          mkdir -p /tmp/icon_backup
+          cp -r android/app/src/main/res/mipmap-* /tmp/icon_backup/ 2>/dev/null || true
+          rm -rf android
+          flutter create --platforms=android --org com.construnet .
+          cp -r /tmp/icon_backup/mipmap-* android/app/src/main/res/ 2>/dev/null || true
+          sed -i 's/android:label="construnet"/android:label="ConstruNet"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
-          flutter build apk --release --android-skip-build-dependency-validation
+          flutter build apk --release
 
       - name: Subir archivo APK
         uses: actions/upload-artifact@v4
